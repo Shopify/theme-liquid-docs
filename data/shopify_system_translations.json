@@ -1377,6 +1377,7 @@
   "shopify.checkout.payment.redeemable_row.gift_card_switch_label": "Apply gift card ending with %{last_characters}, %{amount} available",
   "shopify.checkout.payment.redeemable_row.store_credit_switch_label": "Apply store credit, %{amount} available",
   "shopify.checkout.payment.redeemable_row.disabled_switch_label": "%{label}, %{reason}",
+  "shopify.checkout.payment.redeemable_row.remaining_balance": "%{amount} remaining",
   "shopify.checkout.payment.custom_onsite_payment_method_modal.title": "Custom Onsite Payment Confirmation",
   "shopify.checkout.payment.markets_pro_disclaimer_label": "By placing your order you agree to purchase from Global-e as the merchant of record, subject to Global-e’s %{markets_pro_terms} and %{privacy_policy}, and share your information with %{shop_name}.",
   "shopify.checkout.payment.markets_pro_disclaimer_terms_and_conditions": "Terms and Conditions",
