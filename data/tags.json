@@ -987,6 +987,16 @@
         "parameter": false,
         "display_type": "text",
         "show_data_tab": true
+      },
+      {
+        "name": "Multiple conditions",
+        "description": "You can use the `and` and `or` [operators](/docs/api/liquid/basics#logical-and-comparison-operators) to combine conditions. The expression renders unless the whole condition is `true`. In this example, it renders only when the product has options and isn't tagged `discontinued`.",
+        "syntax": "",
+        "path": "/products/health-potion",
+        "raw_liquid": "{% unless product.has_only_default_variant or product.tags contains 'discontinued' %}\n  // Variant selection functionality\n{% endunless %}",
+        "parameter": false,
+        "display_type": "text",
+        "show_data_tab": true
       }
     ]
   },
