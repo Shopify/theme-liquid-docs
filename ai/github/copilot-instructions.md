@@ -582,7 +582,6 @@ Here's how the filters are executed step by step to eventually return `"WORLD"`:
 
 #### `/product` page
 - `product`
-- `remote_product`
 
 #### `/robots.txt.liquid` page
 - `robots`
