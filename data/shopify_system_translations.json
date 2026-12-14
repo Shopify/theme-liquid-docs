@@ -494,6 +494,8 @@
   "shopify.checkout.stock.out_of_stock_in_context_label": "This product is not available in your country\/region.",
   "shopify.checkout.stock.unavailable_at_pickup_location_label": "This item is not available for pickup at the selected location.",
   "shopify.checkout.stock.items_unavailable_at_pickup_location": "Some items are unavailable for pickup at the selected location.",
+  "shopify.checkout.stock.item_unavailable_for_shipping": "This item can't be shipped. Choose pickup instead.",
+  "shopify.checkout.stock.item_unavailable_for_pickup": "This item can't be picked up. Choose shipping instead.",
   "shopify.checkout.contextual_availability.title.one": "Unavailable product",
   "shopify.checkout.contextual_availability.title.other": "Unavailable products",
   "shopify.checkout.contextual_availability.products_not_available.one": "This product will be removed from your cart because it's not available in your country\/region.",
