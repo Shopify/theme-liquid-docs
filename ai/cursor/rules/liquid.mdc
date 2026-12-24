@@ -382,9 +382,6 @@ Here's how the filters are executed step by step to eventually return `"WORLD"`:
 #### `/cart` page
 - `cart`
 
-#### `/checkout` page
-- `checkout`
-
 #### `/collection` page
 - `collection`
 - `current_tags`
