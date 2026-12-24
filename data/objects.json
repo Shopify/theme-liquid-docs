@@ -147,14 +147,6 @@
       "global": false,
       "parents": [
         {
-          "object": "checkout",
-          "property": "billing_address"
-        },
-        {
-          "object": "checkout",
-          "property": "shipping_address"
-        },
-        {
           "object": "customer",
           "property": "addresses"
         },
@@ -654,10 +646,6 @@
         {
           "object": "order",
           "property": "discounts"
-        },
-        {
-          "object": "checkout",
-          "property": "discount"
         }
       ],
       "template": []
@@ -4002,10 +3990,6 @@
       "global": true,
       "parents": [
         {
-          "object": "checkout",
-          "property": "customer"
-        },
-        {
           "object": "gift_card",
           "property": "customer"
         },
@@ -4022,7 +4006,7 @@
     },
     "deprecated": false,
     "deprecation_reason": "",
-    "description": "The `customer` object is directly accessible globally when a customer is logged in to their account. It's also defined in\nthe following contexts:\n\n- The [`customers/account` template](/themes/architecture/templates/customers-account)\n- The [`customers/addresses` template](/themes/architecture/templates/customers-addresses)\n- The [`customers/order` template](/themes/architecture/templates/customers-order)\n- When accessing [`checkout.customer`](/docs/api/liquid/objects/checkout#checkout-customer)\n- When accessing [`gift_card.customer`](/docs/api/liquid/objects/gift_card#gift_card-customer)\n- When accessing [`order.customer`](/docs/api/liquid/objects/order#order-customer)\n\nOutside of the above contexts, if the customer isn't logged into their account, the `customer` object returns `nil`.",
+    "description": "The `customer` object is directly accessible globally when a customer is logged in to their account. It's also defined in\nthe following contexts:\n\n- The [`customers/account` template](/themes/architecture/templates/customers-account)\n- The [`customers/addresses` template](/themes/architecture/templates/customers-addresses)\n- The [`customers/order` template](/themes/architecture/templates/customers-order)\n- When accessing [`gift_card.customer`](/docs/api/liquid/objects/gift_card#gift_card-customer)\n- When accessing [`order.customer`](/docs/api/liquid/objects/order#order-customer)\n\nOutside of the above contexts, if the customer isn't logged into their account, the `customer` object returns `nil`.",
     "properties": [
       {
         "deprecated": false,
@@ -7139,10 +7123,6 @@
           "property": "line_items"
         },
         {
-          "object": "checkout",
-          "property": "line_items"
-        },
-        {
           "object": "order",
           "property": "line_items"
         },
@@ -7160,7 +7140,7 @@
       {
         "deprecated": false,
         "deprecation_reason": "",
-        "description": "The ID differs depending on the context. The following table outlines the possible contexts and their associated values:\n\n| Context | Value |\n| --- | --- |\n| [`cart.items`](/docs/api/liquid/objects/cart#cart-items) | The ID of the line item's variant.&lt;br&gt;&lt;br&gt;This ID isn't unique, and can be shared by multiple items with the same variant. |\n| [`checkout.line_items`](/docs/api/liquid/objects/checkout#checkout-line_items) | A temporary unique hash generated for the checkout. |\n| [`order.line_items`](/docs/api/liquid/objects/order#order-line_items) | A unique integer ID. |",
+        "description": "The ID differs depending on the context. The following table outlines the possible contexts and their associated values:\n\n| Context | Value |\n| --- | --- |\n| [`cart.items`](/docs/api/liquid/objects/cart#cart-items) | The ID of the line item's variant.&lt;br&gt;&lt;br&gt;This ID isn't unique, and can be shared by multiple items with the same variant. |\n| [`order.line_items`](/docs/api/liquid/objects/order#order-line_items) | A unique integer ID. |",
         "examples": [],
         "return_type": [
           {
@@ -7852,7 +7832,7 @@
         "name": "error_message"
       }
     ],
-    "summary": "A line in a cart, checkout, or order. Each line item represents a product variant.",
+    "summary": "A line in a cart or order. Each line item represents a product variant.",
     "name": "line_item",
     "examples": [],
     "json_data": {
@@ -10001,10 +9981,6 @@
     "access": {
       "global": false,
       "parents": [
-        {
-          "object": "checkout",
-          "property": "order"
-        },
         {
           "object": "customer",
           "property": "last_order"
@@ -15455,10 +15431,6 @@
       "global": false,
       "parents": [
         {
-          "object": "checkout",
-          "property": "shipping_method"
-        },
-        {
           "object": "order",
           "property": "shipping_method"
         }
@@ -16679,10 +16651,6 @@
       "global": false,
       "parents": [
         {
-          "object": "checkout",
-          "property": "tax_lines"
-        },
-        {
           "object": "order",
           "property": "tax_lines"
         }
@@ -16758,7 +16726,7 @@
         "name": "rate_percentage"
       }
     ],
-    "summary": "Information about a tax line of a checkout or order.",
+    "summary": "Information about a tax line of an order.",
     "name": "tax_line",
     "examples": [],
     "json_data": {
@@ -17158,10 +17126,6 @@
       "global": false,
       "parents": [
         {
-          "object": "checkout",
-          "property": "transactions"
-        },
-        {
           "object": "order",
           "property": "transactions"
         }
@@ -17439,7 +17403,7 @@
         "name": "buyer_pending_payment_instructions"
       }
     ],
-    "summary": "A transaction associated with a checkout or order.",
+    "summary": "A transaction associated with an order.",
     "name": "transaction",
     "examples": [],
     "json_data": {
@@ -18362,653 +18326,6 @@
         "array_value": ""
       }
     ]
-  },
-  {
-    "access": {
-      "global": false,
-      "parents": [],
-      "template": [
-        "checkout"
-      ]
-    },
-    "deprecated": false,
-    "deprecation_reason": "",
-    "description": "&gt; Deprecated:\n&gt; &lt;p&gt;The &lt;code&gt;checkout&lt;/code&gt; object will be deprecated for the Information, Shipping, and Payment pages on August 13, 2024. Merchants who have customized these pages using &lt;code&gt;checkout.liquid&lt;/code&gt; need to &lt;a href=\"https://help.shopify.com/manual/online-store/themes/theme-structure/extend/checkout-migration#migrate-to-checkout-extensibility\"&gt;upgrade to Checkout Extensibility&lt;/a&gt; before August 13, 2024.&lt;/p&gt;\n&gt; &lt;p&gt;Learn &lt;a href=\"/apps/checkout\"&gt;how to build checkout extensions&lt;/a&gt; that extend the functionality of Shopify checkout.&lt;/p&gt;\n\nYou can access the `checkout` object on the [**Order status** page](https://help.shopify.com/manual/orders/status-tracking/customize-order-status).\n\nShopify Plus merchants can access the `checkout` object in the [`checkout.liquid` layout](/themes/architecture/layouts/checkout-liquid).",
-    "properties": [
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "gift_card"
-          }
-        ],
-        "summary": "The gift cards applied to the checkout.",
-        "name": "applied_gift_cards"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "Shopify Plus merchants that have access to `checkout.liquid` can [capture attributes at checkout](/themes/architecture/layouts/checkout-liquid#capture-checkout-attributes).",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "untyped",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "Additional attributes entered by the customer with the [cart](/docs/api/liquid/objects/cart#cart-attributes).",
-        "name": "attributes"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "address",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The billing address entered at checkout.",
-        "name": "billing_address"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "boolean",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "Returns `true` if the customer checks the email marketing subscription checkbox. Returns `false` if not.",
-        "name": "buyer_accepts_marketing"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because `false` is always returned.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "boolean",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "Returns `true` if the checkout has been cancelled. Returns `false` if not.",
-        "name": "cancelled"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "discount_application"
-          }
-        ],
-        "summary": "The cart-specific discount applications for the checkout.",
-        "name": "cart_level_discount_applications"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The [ISO code](https://www.iso.org/iso-4217-currency-codes.html) of the currency of the checkout.",
-        "name": "currency"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "customer",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The customer associated with the checkout.\n&gt; Note:\n&gt; The [`customer` object](/docs/api/liquid/objects/customer) is directly accessible globally when a customer is logged in to their account.",
-        "name": "customer"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because an unsaved discount doesn't exist on the [**Order status** page](https://help.shopify.com/manual/orders/status-tracking).",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "discount",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "A discount applied to the checkout without being saved.",
-        "name": "discount"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because not all discount types and details are captured.\n\nThe `checkout.discounts` property has been replaced by [`checkout.discount_applications`](/docs/api/liquid/objects/checkout#checkout-discount_applications).",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "discount"
-          }
-        ],
-        "summary": "The discounts applied to the checkout.",
-        "name": "discounts"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "discount_application"
-          }
-        ],
-        "summary": "The discount applications for the checkout.",
-        "name": "discount_applications"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "discount_application"
-          }
-        ],
-        "summary": "The total amount of the discounts applied to the checkout in the currency's subunit.",
-        "name": "discounts_amount"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "discount_application"
-          }
-        ],
-        "summary": "The total amount of the discounts applied to the checkout in the currency's subunit, as a negative value.",
-        "name": "discounts_savings"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The email associated with the checkout.",
-        "name": "email"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because `nil` is always returned.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The financial status of the checkout.",
-        "name": "financial_status"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because `nil` is always returned.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "A timestamp for the fulfullment of the checkout.",
-        "name": "fulfilled_at"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because the array is always empty.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "line_item"
-          }
-        ],
-        "summary": "The fulfilled line items from the checkout.",
-        "name": "fulfilled_line_items"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because `unfulfilled` is always returned.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The fulfillment status of the checkout.",
-        "name": "fulfillment_status"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The amount of the checkout price paid in gift cards.",
-        "name": "gift_cards_amount"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The ID of the checkout.",
-        "name": "id"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "line_item"
-          }
-        ],
-        "summary": "The line items of the checkout.",
-        "name": "line_items"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The sum of the prices of all of the line items of the checkout in the currency's subunit, after any line item discounts.\nhave been applied.",
-        "name": "line_items_subtotal_price"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "This value is the same as [`checkout.id`](/docs/api/liquid/objects/checkout#checkout-id) with a `#` prepended to it.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The name of the checkout.",
-        "name": "name"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "Additional information entered by the customer with the [cart](/docs/api/liquid/objects/cart#cart-note).",
-        "name": "note"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "Depending on the payment provider, the order might not have been created when the [**Thank you** page](https://help.shopify.com/en/manual/orders/status-tracking)\nis first viewed. In this case, `nil` is returned.\n&gt; Note:\n&gt; The `order` object isn't available on the **Thank you** page.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "order",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The order created by the checkout.",
-        "name": "order"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is the same as [`order.id`](/docs/api/liquid/objects/order#order-id).\n\nDepending on the payment provider, the order might not have been created when the [**Order status** page](https://help.shopify.com/en/manual/orders/status-tracking)\nis first viewed. In this case, `nil` is returned.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The ID of the order created by the checkout.",
-        "name": "order_id"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is the same as [`order.name`](/docs/api/liquid/objects/order#order-name).\n\nDepending on the payment provider, the order might not have been created when the [**Order status** page](https://help.shopify.com/en/manual/orders/status-tracking)\nis first viewed. In this case, `nil` is returned.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The name of the order created by the checkout.",
-        "name": "order_name"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is the same as [`order.order_number`](/docs/api/liquid/objects/order#order-order_number).\n\nDepending on the payment provider, the order might not have been created when the [**Order status** page](https://help.shopify.com/en/manual/orders/status-tracking)\nis first viewed. In this case, `nil` is returned.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "string",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "An integer representation of the name of the order created by the checkout.",
-        "name": "order_number"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "boolean",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "Returns `true` if any of the line items of the checkout require shipping. Returns `false` if not.",
-        "name": "requires_shipping"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "address",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The shipping address of the checkout.",
-        "name": "shipping_address"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "shipping_method",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The shipping method of the checkout.",
-        "name": "shipping_method"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The shipping price of the checkout in the currency's subunit.",
-        "name": "shipping_price"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "tax_line"
-          }
-        ],
-        "summary": "The tax lines for the checkout.",
-        "name": "tax_lines"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The total tax amount of the checkout in the currency's subunit.",
-        "name": "tax_price"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "The value is output in the customer's local (presentment) currency.\n\nFor currencies without subunits, such as JPY and KRW, tenths and hundredths of a unit are appended. For example, 1000 Japanese yen is output as 100000.\n\n&gt; Tip:\n&gt; Use [money filters](/docs/api/liquid/filters/money-filters) to output a formatted amount.",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The total price of the checkout in the currency's subunit.",
-        "name": "total_price"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "transaction"
-          }
-        ],
-        "summary": "The transactions of the checkout.",
-        "name": "transactions"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because the array is always empty.",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "line_item"
-          }
-        ],
-        "summary": "The unavailable line items of the checkout.",
-        "name": "unavailable_line_items"
-      },
-      {
-        "deprecated": true,
-        "deprecation_reason": "Deprecated because the array is always the same as [`checkout.line_items`](/docs/api/liquid/objects/checkout#checkout-line_items).",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "array",
-            "name": "",
-            "description": "",
-            "array_value": "line_item"
-          }
-        ],
-        "summary": "The unfulfilled line items of the checkout.",
-        "name": "unfulfilled_line_items"
-      },
-      {
-        "deprecated": false,
-        "deprecation_reason": "",
-        "description": "",
-        "examples": [],
-        "return_type": [
-          {
-            "type": "number",
-            "name": "",
-            "description": "",
-            "array_value": ""
-          }
-        ],
-        "summary": "The number of items in the checkout.",
-        "name": "item_count"
-      }
-    ],
-    "summary": "A customer's checkout.",
-    "name": "checkout",
-    "examples": [],
-    "json_data": {
-      "path": "",
-      "handle": "",
-      "data_from_file": "{\"applied_gift_cards\":[],\"attributes\":{},\"billing_address\":{},\"buyer_accepts_marketing\":false,\"cart_level_discount_applications\":[],\"currency\":\"CAD\",\"customer\":{},\"discount_applications\":[],\"discounts_amount\":4224,\"discounts_savings\":-4224,\"email\":\"cornelius.potionmaker@gmail.com\",\"gift_cards_amount\":0,\"id\":29944051400769,\"line_items\":[],\"line_items_subtotal_price\":42249,\"name\":\"#29944051400769\",\"note\":null,\"order\":null,\"order_id\":null,\"order_name\":\"#29944051400769\",\"order_number\":\"#29944051400769\",\"requires_shipping\":true,\"shipping_address\":{},\"shipping_method\":{},\"shipping_price\":0,\"tax_lines\":[],\"tax_price\":0,\"total_price\":38025,\"transactions\":[]}"
-    },
-    "return_type": []
   },
   {
     "access": {
